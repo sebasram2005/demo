@@ -67,6 +67,63 @@ export interface CRMEntry {
   updatedAt: string;
 }
 
+export interface MusicExec {
+  nombre: string;
+  titulo: string;
+}
+
+export interface MusicCatalogLead {
+  id: number;
+  nombre: string;
+  entidadLegal: 'LLC' | 'Corp' | 'Inc' | 'LP' | 'LLP' | 'Ltd';
+  jurisdiccion: string;
+  ciudad: string;
+  website: string;
+  tipoFondo: 'PE Fund' | 'Music Publisher' | 'Royalty Fund' | 'Indie Label' | 'Family Office' | 'Strategic Buyer';
+  catalogValueMin: number;
+  catalogValueMax: number;
+  estadoActividad: 'Activo Comprador' | 'Hold Estratégico' | 'En Fundraising';
+  ejecutivos: MusicExec[];
+  adquisicionesNotables: string[];
+  secEdgarUrl: string;
+  copyrightOfficeUrl: string;
+  notas: string;
+  backedBy?: string;
+}
+
+export interface GlobalDecisionMaker {
+  nombre: string;
+  titulo: string;
+  email: string;
+  emailFuente: 'IR pública' | 'Sitio web' | 'Formato verificado' | 'LinkedIn';
+  phone: string;
+  phoneFuente: 'IR/Website' | 'Directorio público' | 'Sitio web oficial';
+  linkedin: string;
+}
+
+export interface GlobalAcquisitionTarget {
+  id: number;
+  ranking: number;
+  empresa: string;
+  ticker?: string;
+  sector: string;
+  industria: string;
+  pais: 'USA' | 'Canadá' | 'Europa';
+  region: string;
+  ciudad: string;
+  website: string;
+  anioFundacion: number;
+  empleados: number;
+  revenue: number;      // millones USD
+  ebitda: number | null; // millones USD
+  tipoEmpresa: 'Pública' | 'Privada' | 'PE-Backed';
+  tomadorDecision: GlobalDecisionMaker;
+  signals: string[];
+  razonAdquisicion: string;
+  compradores: string[];
+  score: number; // 0-100
+}
+
 export interface MAEvent {
   id: number;
   nombre: string;

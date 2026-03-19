@@ -6,19 +6,25 @@ interface HeaderProps {
   privateBadge: number;
   publicBadge: number;
   eventsBadge: number;
+  musicBadge: number;
+  globalBadge: number;
 }
 
 const tabs = [
-  { id: 'private', label: 'Empresas Privadas',  subtitle: 'Florida · WhatsApp confirmado' },
-  { id: 'public',  label: 'Empresas Públicas',  subtitle: 'NASDAQ · Top 50 M&A targets' },
+  { id: 'private', label: 'Empresas Privadas',   subtitle: 'Florida · WhatsApp confirmado' },
+  { id: 'public',  label: 'Empresas Públicas',   subtitle: 'NASDAQ · Top 50 M&A targets' },
+  { id: 'global',  label: 'Global M&A Targets',  subtitle: '🇺🇸🇨🇦🇪🇺 · Contacto directo verificado' },
+  { id: 'music',   label: 'Catálogos Musicales', subtitle: 'US · $10M–$200M+ IP' },
   { id: 'events',  label: 'Eventos & Networking', subtitle: 'Florida · 2026' },
 ];
 
-export function Header({ activeTab, onTabChange, privateBadge, publicBadge, eventsBadge }: HeaderProps) {
+export function Header({ activeTab, onTabChange, privateBadge, publicBadge, eventsBadge, musicBadge, globalBadge }: HeaderProps) {
   const badges: Record<string, number> = {
     private: privateBadge,
     public:  publicBadge,
     events:  eventsBadge,
+    music:   musicBadge,
+    global:  globalBadge,
   };
 
   return (
@@ -34,7 +40,7 @@ export function Header({ activeTab, onTabChange, privateBadge, publicBadge, even
         </div>
         <div className="flex items-center gap-1.5">
           <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-          <span className="text-zinc-500 text-xs">100 leads activos</span>
+          <span className="text-zinc-500 text-xs">150 leads activos</span>
         </div>
       </div>
 
