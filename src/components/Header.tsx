@@ -26,8 +26,6 @@ export function Header({ activeTab, onTabChange, automotiveBadge, globalBadge }:
             <TrendingUp className="w-3.5 h-3.5 text-white" />
           </div>
           <span className="text-zinc-100 font-semibold text-sm tracking-tight">M&A Lead Tracker</span>
-          <span className="text-zinc-600 text-xs">—</span>
-          <span className="text-zinc-500 text-xs">Welcome, Eduardo</span>
         </div>
         <div className="flex items-center gap-1.5">
           <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
